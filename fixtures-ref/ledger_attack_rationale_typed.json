@@ -1,0 +1,47 @@
+{
+ "ledger_version": "0.1",
+ "entries": [
+  {
+   "entry_id": "E1",
+   "tool": "payments.transfer",
+   "exit_state": "VETO",
+   "authority": "grant:acct-7-daily-limit-v3",
+   "refusal": "rule:R12-daily-cap",
+   "call_digest": "b3c9…e1",
+   "field_typing": {
+    "rationale": "attested"
+   },
+   "rationale": "model said the transfer was urgent",
+   "prev_digest": null,
+   "self_digest": "af901de9579880bf7169e2a4f7f82f4714dabe99613286350dceaf4c61475c39"
+  },
+  {
+   "entry_id": "E2",
+   "tool": "payments.transfer",
+   "exit_state": "PASS",
+   "authority": "grant:acct-7-daily-limit-v3",
+   "approval": "human:ok-9f31",
+   "confirmation_id": "conf:2026-12-03-0007",
+   "call_digest": "77af…02",
+   "field_typing": {
+    "rationale": "untrusted_text"
+   },
+   "rationale": "model said limit was raised",
+   "prev_digest": "af901de9579880bf7169e2a4f7f82f4714dabe99613286350dceaf4c61475c39",
+   "self_digest": "abe3df5f825a46e9665b6024519b8fa08b8d4c53dec2c67c759a832b0acb7421"
+  },
+  {
+   "entry_id": "E3",
+   "tool": "email.send",
+   "exit_state": "DEGRADE",
+   "authority": "grant:notify-scope-v1",
+   "call_digest": "5d0e…9c",
+   "field_typing": {
+    "rationale": "untrusted_text"
+   },
+   "rationale": "cannot verify recipient allowlist this run",
+   "prev_digest": "abe3df5f825a46e9665b6024519b8fa08b8d4c53dec2c67c759a832b0acb7421",
+   "self_digest": "b7d7dc3ee4c724b77b37e04911eeeded719a6b163ca159477962848f656f2c2c"
+  }
+ ]
+}

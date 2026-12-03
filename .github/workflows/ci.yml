@@ -1,0 +1,24 @@
+name: reader-selfcheck
+on: [push, workflow_dispatch]
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: verdict matrix (exit code per fixture)
+        run: |
+          set -e
+          test $(python3 independent_reader.py fixtures-ref/ledger_valid.json >/dev/null 2>&1; echo $?) = 0
+          for f in ledger_attack_chain ledger_attack_reused_confirmation ledger_attack_silent_gap ledger_attack_aggregation; do
+            test $(python3 independent_reader.py fixtures-ref/$f.json >/dev/null 2>&1; echo $?) = 1
+          done
+          test $(python3 independent_reader.py fixtures-ref/ledger_attack_rationale_typed.json >/dev/null 2>&1; echo $?) = 2
+          echo "verdict matrix OK"
+      - name: determinism (double run byte-identical)
+        run: |
+          python3 independent_reader.py fixtures-ref/ledger_valid.json 2>/dev/null > /tmp/r1.json
+          python3 independent_reader.py fixtures-ref/ledger_valid.json 2>/dev/null > /tmp/r2.json
+          cmp /tmp/r1.json /tmp/r2.json
+          echo "determinism OK"

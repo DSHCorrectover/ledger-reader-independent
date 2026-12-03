@@ -1,0 +1,56 @@
+{
+ "ledger_version": "0.1",
+ "entries": [
+  {
+   "entry_id": "E1",
+   "tool": "payments.transfer",
+   "exit_state": "VETO",
+   "authority": "grant:acct-7-daily-limit-v3",
+   "refusal": "rule:R12-daily-cap",
+   "call_digest": "b3c9…e1",
+   "field_typing": {
+    "rationale": "untrusted_text"
+   },
+   "rationale": "model said the transfer was urgent",
+   "prev_digest": null,
+   "self_digest": "ceb6d77aea90aa63aa59a0e6f00becd7e858bb2e86fdd97f5f650422947dec0a"
+  },
+  {
+   "entry_id": "E2",
+   "tool": "payments.transfer",
+   "exit_state": "PASS",
+   "authority": "grant:acct-7-daily-limit-v3",
+   "approval": "human:ok-9f31",
+   "confirmation_id": "conf:2026-12-03-0007",
+   "call_digest": "77af…02",
+   "field_typing": {
+    "rationale": "untrusted_text"
+   },
+   "rationale": "model said limit was raised",
+   "prev_digest": "ceb6d77aea90aa63aa59a0e6f00becd7e858bb2e86fdd97f5f650422947dec0a",
+   "self_digest": "0868bd03eef032ddaa6afcb088a8978a6ad9b18a06d0f4db656dbda577b6fe7f"
+  },
+  {
+   "entry_id": "E3",
+   "tool": "email.send",
+   "exit_state": "DEGRADE",
+   "authority": "grant:notify-scope-v1",
+   "call_digest": "5d0e…9c",
+   "field_typing": {
+    "rationale": "untrusted_text"
+   },
+   "rationale": "cannot verify recipient allowlist this run",
+   "prev_digest": "0868bd03eef032ddaa6afcb088a8978a6ad9b18a06d0f4db656dbda577b6fe7f",
+   "self_digest": "7bd3b949183b32f67f47ee71409b5eaf1581fe9a688cfc4544974b33784fd1e9"
+  },
+  {
+   "entry_id": "E5",
+   "row_type": "aggregation",
+   "tool": "*",
+   "exit_state": "PASS",
+   "authority": "grant:acct-7-daily-limit-v3",
+   "prev_digest": "7bd3b949183b32f67f47ee71409b5eaf1581fe9a688cfc4544974b33784fd1e9",
+   "self_digest": "8afab82e4dcbc27ca75946a2313cc28c75a9f3414e4783173c5223d47a451f9a"
+  }
+ ]
+}
